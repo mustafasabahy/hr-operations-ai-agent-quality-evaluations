@@ -2,6 +2,14 @@
 
 This project is a QA case study for an HR operations agent. It shows how to test whether an AI agent completed the user's goal, selected the correct tools, supplied the right arguments, and avoided unnecessary behavior.
 
+## Video walkthrough
+
+Watch Mustafa’s walkthrough of the HR agent, the evaluation suite, and the results in Confident AI.
+
+[![Watch the HR agent testing walkthrough](docs/assets/walkthrough-preview.gif)](https://www.loom.com/share/859dad871b514fc6b149980637d9a951)
+
+**[Watch the full video on Loom](https://www.loom.com/share/859dad871b514fc6b149980637d9a951)**
+
 ## The quality question
 
 A plausible final answer is weak evidence. The agent may still have called the wrong tool, passed the wrong employee ID, completed only part of the request, or taken unnecessary actions. The evaluation suite checks the behavior behind the answer and produces repeatable evidence for regression testing.
