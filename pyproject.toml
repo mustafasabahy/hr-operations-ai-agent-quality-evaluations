@@ -1,0 +1,82 @@
+[project]
+name = "agent"
+version = "0.0.1"
+description = "HR operations agent with a FastAPI service and DeepEval evaluations."
+authors = [
+    { name = "Mustafa", email = "61670926+mustafasabahy@users.noreply.github.com" },
+]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "deepeval>=4.3.2",
+    "email-validator>=2.3.0",
+    "fastapi>=0.162.0",
+    "httpx>=0.28.1",
+    "langchain>=1.4.8",
+    "langchain-openai>=1.7.3",
+    "langgraph>=1.0.0",
+    "python-dotenv>=1.0.1",
+    "uvicorn[standard]>=0.41.0",
+]
+
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11.1", "ruff>=0.6.1"]
+
+[build-system]
+requires = ["setuptools>=84.1.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["agent*", "api*"]
+
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+[tool.ruff]
+lint.select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "I",    # isort
+    "D",    # pydocstyle
+    "D401", # First line should be in imperative mood
+    "T201",
+    "UP",
+]
+lint.ignore = [
+    "UP006",
+    "UP007",
+    # We actually do want to import from typing_extensions
+    "UP035",
+    # Relax the convention by _not_ requiring documentation for every function parameter.
+    "D417",
+    "E501",
+]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "UP"]
+"src/api/*" = ["D"]
+"src/agent/hr_agent.py" = ["D"]
+"src/agent/services/*" = ["D"]
+"src/agent/tools/*" = ["D"]
+"src/agent/tools/**/*" = ["D"]
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+markers = [
+    "eval_basic: direct single-tool remote agent evaluations",
+    "eval_medium: multi-tool remote agent evaluations",
+    "eval_hard: stateful multi-turn remote agent evaluations",
+]
+
+[dependency-groups]
+dev = [
+    "anyio>=4.14.2",
+    "langgraph-cli[inmem]>=0.4.14",
+    "mypy>=1.13.0",
+    "pytest>=9.0.3",
+    "ruff>=0.8.2",
+]

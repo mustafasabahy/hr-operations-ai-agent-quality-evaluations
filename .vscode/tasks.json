@@ -1,0 +1,156 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DeepEval: All",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "dotenv",
+        "run",
+        "--no-override",
+        "--",
+        "${workspaceFolder}/.venv/bin/deepeval",
+        "test",
+        "run",
+        "tests/evals"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "RUN_DEEPEVAL_EVALS": "1"
+        }
+      },
+      "group": "test",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "DeepEval: Basic",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "dotenv",
+        "run",
+        "--no-override",
+        "--",
+        "${workspaceFolder}/.venv/bin/deepeval",
+        "test",
+        "run",
+        "tests/evals/basic"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "RUN_DEEPEVAL_EVALS": "1"
+        }
+      },
+      "group": "test",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "DeepEval: Medium",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "dotenv",
+        "run",
+        "--no-override",
+        "--",
+        "${workspaceFolder}/.venv/bin/deepeval",
+        "test",
+        "run",
+        "tests/evals/medium"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "RUN_DEEPEVAL_EVALS": "1"
+        }
+      },
+      "group": "test",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "DeepEval: Hard",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "dotenv",
+        "run",
+        "--no-override",
+        "--",
+        "${workspaceFolder}/.venv/bin/deepeval",
+        "test",
+        "run",
+        "tests/evals/hard"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "RUN_DEEPEVAL_EVALS": "1"
+        }
+      },
+      "group": "test",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "HR: API",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "uvicorn",
+        "api.app:app",
+        "--reload",
+        "--port",
+        "8001",
+        "--env-file",
+        ".env"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "HR: Agent",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "dotenv",
+        "run",
+        "--",
+        "${workspaceFolder}/.venv/bin/langgraph",
+        "dev",
+        "--port",
+        "2025",
+        "--no-browser"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
