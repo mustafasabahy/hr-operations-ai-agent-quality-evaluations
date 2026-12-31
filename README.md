@@ -8,7 +8,7 @@ Watch Mustafa’s walkthrough of the HR agent, the evaluation suite, and the res
 
 [![Watch the HR agent testing walkthrough](docs/assets/walkthrough-preview.gif)](https://youtu.be/JosTdrhXOFk)
 
-**[Watch the full video on YouTube](https://youtu.be/JosTdrhXOFk)**
+**[Watch the full video on Youtube](https://youtu.be/JosTdrhXOFk)**
 
 ## The quality question
 
