@@ -66,9 +66,11 @@ def _tool_calls(message: Any) -> list[ToolCall]:
 
 
 def _message_role(message: Any) -> str | None:
-    role = _message_value(message, "role", None)
+    role: str | None = _message_value(message, "role", None)
     if role is None:
         role = _message_value(message, "type", None)
+    if role is None:
+        return None
     return {"human": "user", "ai": "assistant"}.get(role, role)
 
 

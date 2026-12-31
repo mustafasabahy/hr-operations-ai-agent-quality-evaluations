@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Any, Literal
 
 from langchain.tools import tool
 
@@ -15,5 +15,5 @@ service = HrApiService()
 def list_vacation_requests(
     employee_id: int | None = None,
     status: Literal["pending", "approved", "rejected", "cancelled"] | None = None,
-) -> dict:
+) -> dict[str, Any]:
     return execute(lambda: service.list_vacation_requests(employee_id=employee_id, status=status), format_result)

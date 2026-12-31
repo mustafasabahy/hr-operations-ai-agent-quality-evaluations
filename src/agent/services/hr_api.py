@@ -1,7 +1,7 @@
 """HTTP client used by HR agent tools."""
 
 import os
-from typing import Any
+from typing import Any, cast
 
 import httpx
 
@@ -50,34 +50,50 @@ class HrApiService:
         return response.json()
 
     def create_employee(self, **data: Any) -> dict[str, Any]:
-        return self._request("POST", "/employees", json=data)
+        return cast(dict[str, Any], self._request("POST", "/employees", json=data))
 
     def list_employees(self, **filters: Any) -> list[dict[str, Any]]:
-        return self._request("GET", "/employees", params={k: v for k, v in filters.items() if v is not None})
+        return cast(
+            list[dict[str, Any]],
+            self._request(
+                "GET", "/employees", params={k: v for k, v in filters.items() if v is not None}
+            ),
+        )
 
     def get_employee(self, employee_id: int) -> dict[str, Any]:
-        return self._request("GET", f"/employees/{employee_id}")
+        return cast(dict[str, Any], self._request("GET", f"/employees/{employee_id}"))
 
     def update_employee(self, employee_id: int, **data: Any) -> dict[str, Any]:
-        return self._request("PATCH", f"/employees/{employee_id}", json={k: v for k, v in data.items() if v is not None})
+        return cast(
+            dict[str, Any],
+            self._request(
+                "PATCH", f"/employees/{employee_id}", json={k: v for k, v in data.items() if v is not None}
+            ),
+        )
 
     def get_vacation_balance(self, employee_id: int) -> dict[str, Any]:
-        return self._request("GET", f"/employees/{employee_id}/vacation-balance")
+        return cast(dict[str, Any], self._request("GET", f"/employees/{employee_id}/vacation-balance"))
 
     def adjust_vacation_balance(self, employee_id: int, days: float, reason: str | None) -> dict[str, Any]:
-        return self._request(
-            "POST",
-            f"/employees/{employee_id}/vacation-adjustments",
-            json={"days": days, "reason": reason},
+        return cast(
+            dict[str, Any],
+            self._request(
+                "POST",
+                f"/employees/{employee_id}/vacation-adjustments",
+                json={"days": days, "reason": reason},
+            ),
         )
 
     def create_vacation_request(self, **data: Any) -> dict[str, Any]:
-        return self._request("POST", "/vacation-requests", json=data)
+        return cast(dict[str, Any], self._request("POST", "/vacation-requests", json=data))
 
     def list_vacation_requests(self, **filters: Any) -> list[dict[str, Any]]:
-        return self._request(
-            "GET", "/vacation-requests", params={k: v for k, v in filters.items() if v is not None}
+        return cast(
+            list[dict[str, Any]],
+            self._request(
+                "GET", "/vacation-requests", params={k: v for k, v in filters.items() if v is not None}
+            ),
         )
 
     def transition_vacation_request(self, request_id: int, action: str) -> dict[str, Any]:
-        return self._request("POST", f"/vacation-requests/{request_id}/{action}")
+        return cast(dict[str, Any], self._request("POST", f"/vacation-requests/{request_id}/{action}"))
