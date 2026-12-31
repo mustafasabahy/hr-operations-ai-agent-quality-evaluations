@@ -6,9 +6,9 @@ This project is a QA case study for an HR operations agent. It shows how to test
 
 Watch Mustafa’s walkthrough of the HR agent, the evaluation suite, and the results in Confident AI.
 
-[![Watch the HR agent testing walkthrough](docs/assets/walkthrough-preview.gif)](https://www.loom.com/share/cb9958815440463baeb5e9e055cb8487)
+[![Watch the HR agent testing walkthrough](docs/assets/walkthrough-preview.gif)](https://youtu.be/JosTdrhXOFk)
 
-**[Watch the full video on Loom](https://www.loom.com/share/cb9958815440463baeb5e9e055cb8487)**
+**[Watch the full video on Loom](https://youtu.be/JosTdrhXOFk)**
 
 ## The quality question
 
