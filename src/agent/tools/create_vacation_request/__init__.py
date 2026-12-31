@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Any
 
 from langchain.tools import tool
 
@@ -14,7 +15,7 @@ service = HrApiService()
 @tool(TOOL_NAME, description=TOOL_DESCRIPTION, args_schema=CreateVacationRequestArgs)
 def create_vacation_request(
     employee_id: int, start_date: date, end_date: date, reason: str | None = None
-) -> dict:
+) -> dict[str, Any]:
     return execute(
         lambda: service.create_vacation_request(
             employee_id=employee_id,

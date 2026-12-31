@@ -1,3 +1,5 @@
+from typing import Any
+
 from langchain.tools import tool
 
 from agent.services.hr_api import HrApiService
@@ -10,5 +12,5 @@ service = HrApiService()
 
 
 @tool(TOOL_NAME, description=TOOL_DESCRIPTION, args_schema=EmployeeIdArgs)
-def get_vacation_balance(employee_id: int) -> dict:
+def get_vacation_balance(employee_id: int) -> dict[str, Any]:
     return execute(lambda: service.get_vacation_balance(employee_id), format_result)

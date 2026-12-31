@@ -1,3 +1,5 @@
+from typing import Any
+
 from langchain.tools import tool
 
 from agent.services.hr_api import HrApiService
@@ -17,7 +19,7 @@ def update_employee(
     email: str | None = None,
     job_title: str | None = None,
     is_active: bool | None = None,
-) -> dict:
+) -> dict[str, Any]:
     return execute(
         lambda: service.update_employee(
             employee_id,
